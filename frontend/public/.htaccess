@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Allow direct access to physical files and directories
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Do not rewrite /api/ requests so PHP backend executes directly
+  RewriteCond %{REQUEST_URI} !^/api/
+
+  # Route all SPA pages (/admin, /login, /student/*, etc.) to index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
